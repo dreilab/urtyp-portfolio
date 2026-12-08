@@ -23,9 +23,9 @@ Urtyp V1 combines:
 
 A source-backed architecture map of the frontend, CMS, database, Stripe, Printful and edge layer.
 
-![Urtyp V1 home](case-studies/urtyp-v1/architecture/urtyp-v1-home.png)
+![Urtyp V1 storefront](case-studies/urtyp-v1/architecture/urtyp-v1-widget-check.png)
 
-![Urtyp V1 shop](case-studies/urtyp-v1/architecture/urtyp-v1-shop.png)
+
 
 - [Interactive HTML](case-studies/urtyp-v1/architecture/index.html)
 - [Source JSON](case-studies/urtyp-v1/architecture/architecture.json)
