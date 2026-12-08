@@ -1,119 +1,129 @@
-# Urtyp V1 — Case Study Portfolio
+# Urtyp V1 — Full-Stack Ecommerce Case Study
 
-This repository presents the public technical case study of **Urtyp V1**, a production ecommerce platform.
+A production-oriented ecommerce platform built and maintained as a full-stack TypeScript application. This public repository presents sanitized architecture, commerce, CMS and quality evidence without exposing source code, credentials or customer data.
 
-## Project overview
+## Role and responsibility
 
-Urtyp V1 combines:
+**Full-stack developer** — frontend, CMS, integration and operational reliability.
 
-- React Router 8.5 SSR frontend
-- Strapi 5.60 CMS
-- PostgreSQL
-- Stripe checkout and webhooks
-- Printful fulfillment webhooks
-- reCAPTCHA
-- Cloudflare CDN, WAF and caching
-- Render deployment
-- localized storefront for EN/ES/DE/FR
-- admin, account, invoice, newsletter and operations features
+The work covered the complete product lifecycle:
 
-## Portfolio highlights
+- Designed and maintained the localized SSR storefront.
+- Built server-side commerce flows and protected the Stripe/Printful webhook boundary.
+- Modelled and operated CMS content for products, pages, accounts, newsletters and orders.
+- Improved SEO, internationalization, accessibility and production diagnostics.
+- Added quality gates, browser checks and incident evidence around critical flows.
 
-- **Production-shaped architecture:** SSR storefront, Strapi CMS, PostgreSQL and external payment/fulfillment integrations.
-- **Commerce reliability:** server-side checkout, reCAPTCHA, Stripe webhooks and idempotent fulfillment event handling.
-- **Operational depth:** order lifecycle, webhook evidence, newsletter workflows and database safety rules.
-- **Delivery quality:** localized UI, Vitest/Playwright coverage, CI and sanitized public documentation.
+> This case study describes the final V1 system. The production source repositories are private; this portfolio includes reproducible public diagrams, specifications and sanitized screenshots.
+
+## Technology
+
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, React Router 8.5, TypeScript, Tailwind CSS 4, Zod |
+| CMS | Strapi 5.60, PostgreSQL |
+| Payments | Stripe Checkout and webhooks |
+| Fulfillment | Printful API and webhooks |
+| Security | reCAPTCHA, HTTP security headers, CSRF protection, server-side sessions |
+| Infrastructure | Render, Cloudflare CDN/WAF/cache |
+| Quality | Vitest, Playwright, ESLint, TypeScript, production builds |
+| Localization | English, Spanish, German and French |
+
+## What I built
+
+- **Localized ecommerce storefront** — SSR pages, CMS-driven layouts, local product discovery, carts, checkout and account areas.
+- **Webhook reliability** — idempotent provider event handling, explicit order state transitions and duplicate-event protection.
+- **Stripe checkout** — server-side session creation, validation, redirect safety and order/payment reconciliation.
+- **Printful fulfillment** — product synchronization, shipping estimation and fulfillment status handling.
+- **CMS operations** — structured content models, admin workflows, newsletters and commerce monitoring.
+- **Production hardening** — SEO metadata, security headers, CSRF coverage, recovery scripts and health diagnostics.
+
+## Verified delivery evidence
+
+These are repository-level checks recorded during V1 validation:
+
+- Frontend: 47 Vitest files / 280 tests passed.
+- CMS: 49 Vitest files / 353 tests passed.
+- Frontend typecheck, lint and production build passed.
+- CMS build passed and CI workflows passed on the protected branches.
+- Localized storefront and critical commerce routes received Playwright smoke coverage.
+- Public artifacts were reviewed for secrets, customer PII and private infrastructure details.
+
+Use the interactive artifacts below rather than treating commit counts or test totals as a substitute for production evidence.
 
 ## Public case studies
 
 ### 1. Runtime architecture
 
-A source-backed architecture map of the frontend, CMS, database, Stripe, Printful and edge layer.
+A source-backed architecture map of the browser, React Router SSR frontend, Strapi CMS, PostgreSQL and external providers.
 
 ![Urtyp V1 storefront](case-studies/urtyp-v1/architecture/urtyp-v1-widget-check.png)
 
-
-
-- [Interactive HTML](case-studies/urtyp-v1/architecture/index.html)
-- [Source JSON](case-studies/urtyp-v1/architecture/architecture.json)
+- [Interactive architecture](case-studies/urtyp-v1/architecture/index.html)
+- [Architecture source](case-studies/urtyp-v1/architecture/architecture.json)
 - [Architecture preview](case-studies/urtyp-v1/architecture/preview.png)
-- [Storefront home screenshot](case-studies/urtyp-v1/architecture/urtyp-v1-home.png)
-- [Storefront shop screenshot](case-studies/urtyp-v1/architecture/urtyp-v1-shop.png)
-- [Widget check screenshot](case-studies/urtyp-v1/architecture/urtyp-v1-widget-check.png)
+- [Storefront home](case-studies/urtyp-v1/architecture/urtyp-v1-home.png)
+- [Storefront shop](case-studies/urtyp-v1/architecture/urtyp-v1-shop.png)
+- [Widget validation screenshot](case-studies/urtyp-v1/architecture/urtyp-v1-widget-check.png)
 
 ### 2. Checkout hardening
 
-A specification of checkout validation, origin-derived redirects, reCAPTCHA, Stripe idempotency and Printful duplicate-event protection.
+A specification of server-side validation, origin-derived redirects, reCAPTCHA, Stripe idempotency and duplicate Printful-event protection.
 
-- [Specification](case-studies/urtyp-v1/checkout/spec.md)
+- [Checkout hardening specification](case-studies/urtyp-v1/checkout/spec.md)
 
 ### 3. Checkout flow
 
-An interactive sequence of the real V1 checkout: browser, React Router proxy, CMS, reCAPTCHA, Stripe, webhook and Printful.
+An interactive sequence of the real V1 checkout across the browser, React Router proxy, CMS, reCAPTCHA, Stripe, webhook and Printful.
 
-- [Interactive HTML](case-studies/urtyp-v1/checkout/index.html)
-- [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-checkout.sequence.json)
-- [Flow preview](case-studies/urtyp-v1/checkout/preview.png)
+- [Interactive checkout flow](case-studies/urtyp-v1/checkout/index.html)
+- [Checkout sequence source](case-studies/urtyp-v1/sources/urtyp-v1-checkout.sequence.json)
+- [Checkout preview](case-studies/urtyp-v1/checkout/preview.png)
 
 ### 4. Order lifecycle
 
-An interactive lifecycle of the V1 order states: pending, paid, shipped, delivered, canceled, failed, expired and refunded.
+An interactive lifecycle covering pending, paid, shipped, delivered, canceled, failed, expired and refunded states.
 
-- [Interactive HTML](case-studies/urtyp-v1/lifecycle/index.html)
-- [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-lifecycle.lifecycle.json)
+- [Interactive order lifecycle](case-studies/urtyp-v1/lifecycle/index.html)
+- [Lifecycle source](case-studies/urtyp-v1/sources/urtyp-v1-lifecycle.lifecycle.json)
 - [Lifecycle preview](case-studies/urtyp-v1/lifecycle/preview.png)
 
 ### 5. CMS data model
 
-An interactive ERD of the CMS entities relevant to commerce, identity and fulfillment.
+An interactive entity relationship diagram for commerce, identity and fulfillment records.
 
-- [Interactive HTML](case-studies/urtyp-v1/cms-model/index.html)
-- [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-cms.erd.json)
+- [Interactive CMS model](case-studies/urtyp-v1/cms-model/index.html)
+- [CMS model source](case-studies/urtyp-v1/sources/urtyp-v1-cms.erd.json)
 - [CMS model preview](case-studies/urtyp-v1/cms-model/preview.png)
+- [CMS baseline specification](case-studies/urtyp-v1/cms-model/spec.md)
 
-### 6. CMS baseline
+## Engineering practices
 
-A specification of the stable CMS boundaries, Strapi document access, webhook idempotency and database safety rules.
+- Server-side data loading and mutation boundaries.
+- Explicit Zod and Conform validation for forms and server inputs.
+- Strapi Document Service API for CMS access.
+- Idempotent provider webhooks and recoverable order states.
+- Safe success/cancel redirect handling derived from the request origin.
+- Accessible React components and Tailwind 4 responsive styling.
+- Vitest and Playwright coverage for critical application behavior.
+- SEO, hreflang, localization and structured metadata.
+- Sanitized runtime and incident evidence for operational decisions.
 
-- [Specification](case-studies/urtyp-v1/cms-model/spec.md)
+## CV summary
 
-## Engineering qualities
+> Built and maintained a production ecommerce platform using React 19, React Router 8 SSR, Strapi 5 and PostgreSQL. Implemented Stripe checkout and Printful fulfillment, protected webhook-driven order transitions, delivered localized EN/ES/DE/FR storefront flows, and added Vitest, Playwright, CI and production hardening.
 
-- Server-side data loading
-- Explicit Zod validation
-- Idempotent provider webhooks
-- Safe success/cancel redirect URLs
-- Accessible React/TypeScript UI
-- Tailwind 4 production styling
-- Playwright browser tests
-- Vitest unit/integration tests
-- SEO, localization and structured metadata
-- Runtime observability and incident evidence
+## Privacy and source access
 
-## Privacy
+This repository contains sanitized public artifacts only:
 
-This portfolio contains sanitized public artifacts only:
+- No `.env` files or credentials.
+- No customer PII or private database values.
+- No private infrastructure addresses or secret configuration.
+- Production source repositories remain private to protect operational and customer data.
 
-- no `.env` files
-- no credentials or tokens
-- no customer PII
-- no private database values
-- no private infrastructure addresses
-
-## Source repositories
-
-- Frontend: private V1 React Router application
-- CMS: private V1 Strapi application
-- Operations: private knowledge base and monitoring tooling
-
-Names and internal deployment details are intentionally omitted where they are not needed for the case study.
+The public artifacts intentionally omit internal deployment details that are not needed to evaluate the architecture or engineering decisions.
 
 ## Regeneration
 
-The diagrams were generated with Archify and validated with:
-
-- schema validation
-- strict delivery checks
-- browser checks
-
-The source JSON remains reproducible and the HTML can be opened without a server.
+The diagrams and previews were generated with Archify and validated with schema checks, strict delivery checks and browser checks. Source JSON remains reproducible and all HTML diagrams can be opened without a server.
