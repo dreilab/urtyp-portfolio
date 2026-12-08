@@ -25,6 +25,7 @@ A source-backed architecture map of the frontend, CMS, database, Stripe, Printfu
 
 - [Interactive HTML](case-studies/urtyp-v1/architecture/index.html)
 - [Source JSON](case-studies/urtyp-v1/architecture/architecture.json)
+- [Preview PNG](case-studies/urtyp-v1/architecture/preview.png)
 
 ### 2. Checkout hardening
 
@@ -38,6 +39,7 @@ An interactive sequence of the real V1 checkout: browser, React Router proxy, CM
 
 - [Interactive HTML](case-studies/urtyp-v1/checkout/index.html)
 - [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-checkout.sequence.json)
+- [Preview PNG](case-studies/urtyp-v1/checkout/preview.png)
 
 ### 4. Order lifecycle
 
@@ -45,6 +47,7 @@ An interactive lifecycle of the V1 order states: pending, paid, shipped, deliver
 
 - [Interactive HTML](case-studies/urtyp-v1/lifecycle/index.html)
 - [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-lifecycle.lifecycle.json)
+- [Preview PNG](case-studies/urtyp-v1/lifecycle/preview.png)
 
 ### 5. CMS data model
 
@@ -52,6 +55,7 @@ An interactive ERD of the CMS entities relevant to commerce, identity and fulfil
 
 - [Interactive HTML](case-studies/urtyp-v1/cms-model/index.html)
 - [Source JSON](case-studies/urtyp-v1/sources/urtyp-v1-cms.erd.json)
+- [Preview PNG](case-studies/urtyp-v1/cms-model/preview.png)
 
 ### 6. CMS baseline
 
