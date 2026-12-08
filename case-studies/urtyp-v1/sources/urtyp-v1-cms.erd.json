@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Urtyp V1 · CMS data model",
+    "output": "cms-model/index.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "entities": [
+    {       "id": "orders",
+      "label": "orders",
+      "width": 251, "tag": "commerce", "row": 0, "col": 0, "attributes": [
+      { "name": "id", "type": "integer", "key": "pk" },
+      { "name": "user_id", "type": "integer", "key": "fk", "references": "users.id" },
+      { "name": "amount", "type": "decimal" },
+      { "name": "currency", "type": "string" },
+      { "name": "orderStatus", "type": "enumeration" },
+      { "name": "providerPaymentId", "type": "string" },
+      { "name": "printful_order_id", "type": "string" },
+      { "name": "fulfillment_status", "type": "enumeration" }
+    ] },
+    { "id": "products", "label": "products", "tag": "catalog", "row": 0, "col": 1, "attributes": [
+      { "name": "id", "type": "integer", "key": "pk" },
+      { "name": "documentId", "type": "string", "key": "uk" },
+      { "name": "title", "type": "string" },
+      { "name": "slug", "type": "string" },
+      { "name": "price", "type": "decimal" },
+      { "name": "printful_id", "type": "string" }
+    ] },
+    { "id": "variants", "label": "variants", "tag": "catalog", "row": 1, "col": 1, "attributes": [
+      { "name": "id", "type": "integer", "key": "pk" },
+      { "name": "product_id", "type": "integer", "key": "fk", "references": "products.id" },
+      { "name": "sku", "type": "string" },
+      { "name": "price", "type": "decimal" },
+      { "name": "stock_quantity", "type": "integer" }
+    ] },
+    { "id": "users", "label": "users", "tag": "identity", "row": 0, "col": 2, "attributes": [
+      { "name": "id", "type": "integer", "key": "pk" },
+      { "name": "email", "type": "string", "key": "uk" },
+      { "name": "username", "type": "string" },
+      { "name": "confirmed", "type": "boolean" }
+    ] },
+    { "id": "newsletter", "label": "newsletter_subscribers", "tag": "marketing", "row": 1, "col": 2, "attributes": [
+      { "name": "id", "type": "integer", "key": "pk" },
+      { "name": "email", "type": "string", "key": "uk" },
+      { "name": "consent_status", "type": "string" }
+    ] }
+  ],
+  "relationships": [
+    { "id": "orders-user", "from": "orders", "to": "users", "label": "belongs to", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "variants-product", "from": "variants", "to": "products", "label": "belongs to", "fromCardinality": "many", "toCardinality": "one" }
+  ]
+}

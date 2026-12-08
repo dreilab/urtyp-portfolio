@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Urtyp V1 · Runtime Architecture",
+    "output": "urtyp-v1-runtime.architecture.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "components": [
+    { "id": "shopper", "type": "external", "label": "Shopper", "sublabel": "browser", "pos": [40, 300], "size": [120, 60] },
+    { "id": "cloudflare", "type": "cloud", "label": "Cloudflare", "sublabel": "edge · cache · TLS", "pos": [250, 300], "size": [140, 64], "tag": "edge" },
+    { "id": "frontend", "type": "backend", "label": "Urtyp Frontend", "sublabel": "React Router 8 · SSR", "pos": [470, 300], "size": [150, 64], "tag": "Render · starter" },
+    { "id": "cms", "type": "backend", "label": "Urtyp CMS", "sublabel": "Strapi v5", "pos": [690, 300], "size": [130, 64], "tag": "Render · standard" },
+    { "id": "postgres", "type": "database", "label": "PostgreSQL", "sublabel": "orders · users · content", "pos": [900, 300], "size": [150, 64] },
+    { "id": "stripe", "type": "external", "label": "Stripe", "sublabel": "Checkout + webhooks", "pos": [690, 470], "size": [130, 56] },
+    { "id": "printful", "type": "external", "label": "Printful", "sublabel": "shipping + webhooks", "pos": [900, 470], "size": [130, 56] },
+    { "id": "smtp", "type": "external", "label": "SMTP", "sublabel": "transactional email", "pos": [470, 470], "size": [130, 56] },
+    { "id": "render", "type": "cloud", "label": "Render", "sublabel": "2 services · Frankfurt", "pos": [470, 150], "size": [340, 64], "tag": "runtime" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Production edge", "wraps": ["cloudflare"] },
+    { "kind": "region", "label": "Urtyp V1 runtime", "wraps": ["frontend", "cms", "postgres", "smtp", "stripe", "printful"] }
+  ],
+  "connections": [
+    { "id": "shopper-edge", "from": "shopper", "to": "cloudflare", "label": "HTTPS" },
+    { "id": "edge-frontend", "from": "cloudflare", "to": "frontend", "label": "SSR request" },
+    { "id": "frontend-cms", "from": "frontend", "to": "cms", "label": "REST / JWT" },
+    { "id": "cms-postgres", "from": "cms", "to": "postgres", "label": "Strapi DB" },
+    { "id": "cms-stripe", "from": "cms", "to": "stripe", "label": "Checkout + webhook" },
+    { "id": "cms-printful", "from": "cms", "to": "printful", "label": "orders + webhooks", "variant": "dashed" },
+    { "id": "cms-smtp", "from": "cms", "to": "smtp", "label": "email" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Frontend", "items": ["React Router 8.5.2", "i18n en/es/de/fr", "SSR, loader/action, SEO, checkout, account"] },
+    { "dot": "emerald", "title": "CMS", "items": ["Strapi v5.60", "Product, order, payment, newsletter, Printful", "Ops-center scheduler"] },
+    { "dot": "rose", "title": "External services", "items": ["Stripe Checkout + webhooks", "Printful shipment + webhooks", "SMTP and third-party data services"] }
+  ]
+}

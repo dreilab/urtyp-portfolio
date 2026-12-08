@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Urtyp V1 · Checkout flow",
+    "output": "checkout/index.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "participants": [
+    { "id": "shopper", "type": "external", "label": "Shopper", "sublabel": "browser" },
+    { "id": "frontend", "type": "backend", "label": "Frontend", "sublabel": "React Router 8" },
+    { "id": "cms", "type": "backend", "label": "CMS", "sublabel": "Strapi v5" },
+    { "id": "stripe", "type": "external", "label": "Stripe", "sublabel": "Checkout + webhooks" },
+    { "id": "printful", "type": "external", "label": "Printful", "sublabel": "fulfillment + webhooks" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "shopper", "to": "frontend", "y": 160, "label": "submit checkout" },
+    { "id": "m2", "from": "frontend", "to": "cms", "y": 240, "label": "Zod validation + reCAPTCHA" },
+    { "id": "m3", "from": "frontend", "to": "cms", "y": 320, "label": "create checkout session" },
+    { "id": "m4", "from": "cms", "to": "stripe", "y": 400, "label": "Stripe session" },
+    { "id": "m5", "from": "stripe", "to": "shopper", "y": 480, "label": "payment UI" },
+    { "id": "m6", "from": "stripe", "to": "cms", "y": 560, "label": "payment webhook" },
+    { "id": "m7", "from": "cms", "to": "stripe", "y": 640, "label": "create order + idempotency" },
+    { "id": "m8", "from": "cms", "to": "printful", "y": 720, "label": "fulfillment request" },
+    { "id": "m9", "from": "printful", "to": "cms", "y": 800, "label": "shipment / fulfillment webhook" },
+    { "id": "m10", "from": "cms", "to": "shopper", "y": 880, "label": "order/account updates" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Server authority", "items": ["Zod validates request shape", "CMS recalculates price and shipping", "Return URLs are server-derived"] },
+    { "dot": "rose", "title": "Idempotency", "items": ["providerPaymentId unique guard", "Printful event/provider lock", "duplicate webhooks avoid side effects"] }
+  ]
+}
