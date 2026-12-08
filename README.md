@@ -51,6 +51,33 @@ These are repository-level checks recorded during V1 validation:
 
 Use the interactive artifacts below rather than treating commit counts or test totals as a substitute for production evidence.
 
+## Production Lighthouse check
+
+A desktop Lighthouse audit run against `https://urtyp.shop/en/home` on 2026-12-08 returned:
+
+| Category | Score |
+|---|---:|
+| Performance | 74 |
+| Accessibility | 90 |
+| Best Practices | 81 |
+| SEO | 92 |
+
+Key lab metrics:
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint | 2.0 s |
+| Largest Contentful Paint | 2.7 s |
+| Speed Index | 2.0 s |
+| Total Blocking Time | 40 ms |
+| Cumulative Layout Shift | 0 |
+| Time to Interactive | 2.7 s |
+
+- [Lighthouse HTML report](case-studies/urtyp-v1/performance/lighthouse-desktop-2026-12-08.html)
+- [Lighthouse JSON data](case-studies/urtyp-v1/performance/lighthouse-desktop-2026-12-08.json)
+
+Method: Lighthouse 13.0.1, desktop preset, Chrome headless. This is a point-in-time lab measurement, not a replacement for field Core Web Vitals or mobile measurements. It should be repeated over time and across localized routes for trend analysis.
+
 ## Public case studies
 
 ### 1. Runtime architecture
